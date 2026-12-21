@@ -59,7 +59,21 @@ def sync_custom_docperms():
 
 def after_install():
     sync_custom_docperms()
+    sync_report_module_overrides()
 
 
 def after_migrate():
     sync_custom_docperms()
+    sync_report_module_overrides()
+
+
+def sync_report_module_overrides():
+    """Keep Inspur-overridden/added standard reports bound to this app's report files."""
+    overrides = _load_json("report_module_overrides.json")
+    for report_name, module in (overrides or {}).items():
+        if not frappe.db.exists("Report", report_name):
+            continue
+        if frappe.db.get_value("Report", report_name, "module") != module:
+            frappe.db.set_value("Report", report_name, "module", module)
+    frappe.clear_cache(doctype="Report")
+    frappe.db.commit()
