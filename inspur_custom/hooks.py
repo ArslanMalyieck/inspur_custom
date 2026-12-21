@@ -101,3 +101,14 @@ fixtures = [{'dt': 'Role', 'filters': [['name', 'in', ['CEO', 'Expense Claim Use
 
 after_install = "inspur_custom.install.after_install"
 after_migrate = "inspur_custom.install.after_migrate"
+
+
+override_doctype_class = {
+	"Sales Invoice Additional Fields": "inspur_custom.ksa_overrides.InspurSalesInvoiceAdditionalFields",
+}
+
+override_whitelisted_methods = {
+	"ksa_compliance.ksa_compliance.doctype.sales_invoice_additional_fields.sales_invoice_additional_fields.download_xml": "inspur_custom.ksa_overrides.download_xml",
+	"ksa_compliance.generate_xml.generate_xml": "inspur_custom.ksa_overrides.generate_xml",
+	"ksa_compliance.standard_doctypes.sales_invoice.create_sales_invoice_additional_fields_doctype_khayam": "inspur_custom.ksa_overrides.create_sales_invoice_additional_fields_doctype_khayam",
+}

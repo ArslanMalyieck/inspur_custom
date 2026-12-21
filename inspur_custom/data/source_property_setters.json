@@ -1,0 +1,114 @@
+[
+  {
+    "doc_type": "Purchase Invoice",
+    "field_name": "cost_center",
+    "property": "reqd",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Purchase Invoice",
+    "field_name": "project",
+    "property": "reqd",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "cost_center",
+    "property": "reqd",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "only_include_allocated_payments",
+    "property": "default",
+    "property_type": "Check",
+    "value": "0"
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "project",
+    "property": "reqd",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "project",
+    "property": "hide_days",
+    "property_type": "Check",
+    "value": "0"
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "project",
+    "property": "hide_seconds",
+    "property_type": "Check",
+    "value": "0"
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "return_against",
+    "property": "depends_on",
+    "property_type": "Data",
+    "value": "eval:doc.is_return==1"
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "return_against",
+    "property": "read_only_depends_on",
+    "property_type": "Data",
+    "value": ""
+  },
+  {
+    "doc_type": "Sales Invoice",
+    "field_name": "return_against",
+    "property": "search_index",
+    "property_type": "Check",
+    "value": "0"
+  },
+  {
+    "doc_type": "Expense Claim",
+    "field_name": "cost_center",
+    "property": "reqd",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Expense Claim",
+    "field_name": "project",
+    "property": "reqd",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Expense Claim",
+    "field_name": "status",
+    "property": "in_standard_filter",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Expense Claim",
+    "field_name": "status",
+    "property": "options",
+    "property_type": "Text",
+    "value": "Draft\nPaid\nUnpaid\nRejected\nCancelled"
+  },
+  {
+    "doc_type": "Payroll Entry",
+    "field_name": "account",
+    "property": "allow_on_submit",
+    "property_type": "Check",
+    "value": "1"
+  },
+  {
+    "doc_type": "Payroll Entry",
+    "field_name": "payment_account",
+    "property": "ignore_user_permissions",
+    "property_type": "Check",
+    "value": "1"
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "Accounts Settings": [
+    {
+      "default": "0",
+      "fieldtype": "Check",
+      "label": "Ignore Is Opening check for reporting",
+      "dt": "Accounts Settings",
+      "fieldname": "ignore_is_opening_check_for_reporting",
+      "insert_after": "receivable_payable_remarks_length"
+    }
+  ],
+  "GL Entry": [
+    {
+      "fieldtype": "Date",
+      "dt": "GL Entry",
+      "fieldname": "posting_date_company_index",
+      "insert_after": "is_cancelled"
+    }
+  ],
+  "Sales Invoice": [
+    {
+      "fetch_from": "customer.cr_number",
+      "fieldtype": "Data",
+      "label": "Customer CR Number",
+      "read_only": 1,
+      "dt": "Sales Invoice",
+      "fieldname": "customer_cr",
+      "insert_after": "customer_name"
+    },
+    {
+      "fetch_from": "company.cr_number",
+      "fieldtype": "Data",
+      "label": "Company CR Number",
+      "read_only": 1,
+      "dt": "Sales Invoice",
+      "fieldname": "company_cr",
+      "insert_after": "company_tax_id"
+    },
+    {
+      "fetch_from": "project.project_name",
+      "fieldtype": "Data",
+      "label": "Project Name",
+      "read_only": 1,
+      "dt": "Sales Invoice",
+      "fieldname": "project_name",
+      "insert_after": "project"
+    },
+    {
+      "fieldtype": "Data",
+      "label": "PO Number",
+      "dt": "Sales Invoice",
+      "fieldname": "po_number",
+      "insert_after": "amended_from"
+    },
+    {
+      "fieldtype": "Data",
+      "label": "Reference Invoice",
+      "dt": "Sales Invoice",
+      "fieldname": "reference_invoice",
+      "insert_after": "po_number"
+    },
+    {
+      "fieldtype": "Data",
+      "label": "In Words (Arabic)",
+      "dt": "Sales Invoice",
+      "fieldname": "amount_in_words_arabic",
+      "insert_after": "in_words"
+    }
+  ],
+  "Customer": [
+    {
+      "fieldtype": "Data",
+      "label": "CR Number",
+      "dt": "Customer",
+      "fieldname": "cr_number",
+      "insert_after": "tax_id"
+    }
+  ],
+  "Sales Order": [
+    {
+      "fetch_from": "customer.cr_number",
+      "fieldtype": "Data",
+      "label": "Customer CR Number",
+      "dt": "Sales Order",
+      "fieldname": "customer_cr",
+      "insert_after": "customer_name"
+    },
+    {
+      "fetch_from": "company.cr_number",
+      "fieldtype": "Data",
+      "label": "Company CR Number",
+      "dt": "Sales Order",
+      "fieldname": "company_cr",
+      "insert_after": "company"
+    },
+    {
+      "fieldtype": "Data",
+      "label": "PO Number",
+      "dt": "Sales Order",
+      "fieldname": "po_number",
+      "insert_after": "amended_from"
+    },
+    {
+      "fetch_from": "project.project_name",
+      "fieldtype": "Data",
+      "label": "Project Name",
+      "dt": "Sales Order",
+      "fieldname": "project_name",
+      "insert_after": "project"
+    },
+    {
+      "fieldtype": "Data",
+      "label": "Amount In Words Arabic",
+      "dt": "Sales Order",
+      "fieldname": "amount_in_words_arabic",
+      "insert_after": "base_in_words"
+    }
+  ],
+  "Company": [
+    {
+      "fieldtype": "Data",
+      "label": "CR Number",
+      "dt": "Company",
+      "fieldname": "cr_number",
+      "insert_after": "tax_id"
+    }
+  ]
+}
