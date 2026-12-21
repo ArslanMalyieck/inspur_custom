@@ -1,0 +1,51 @@
+[
+ {
+  "add_total_row": 0,
+  "columns": [],
+  "disable_prepared_report": 0,
+  "disabled": 0,
+  "docstatus": 0,
+  "doctype": "Report",
+  "filters": [],
+  "is_standard": "No",
+  "javascript": null,
+  "json": "{\"filters\":[],\"fields\":[[\"name\",\"Purchase Invoice\"],[\"docstatus\",\"Purchase Invoice\"],[\"supplier\",\"Purchase Invoice\"],[\"company\",\"Purchase Invoice\"],[\"posting_date\",\"Purchase Invoice\"],[\"grand_total\",\"Purchase Invoice\"],[\"status\",\"Purchase Invoice\"],[\"currency\",\"Purchase Invoice\"],[\"supplier_name\",\"Purchase Invoice\"],[\"base_grand_total\",\"Purchase Invoice\"],[\"outstanding_amount\",\"Purchase Invoice\"],[\"due_date\",\"Purchase Invoice\"],[\"is_return\",\"Purchase Invoice\"],[\"release_date\",\"Purchase Invoice\"],[\"on_hold\",\"Purchase Invoice\"],[\"represents_company\",\"Purchase Invoice\"],[\"is_internal_supplier\",\"Purchase Invoice\"],[\"party_account_currency\",\"Purchase Invoice\"]],\"order_by\":\"`tabPurchase Invoice`.`modified` desc\",\"add_totals_row\":0,\"page_length\":20,\"column_widths\":{\"name\":120,\"supplier\":120,\"company\":120,\"posting_date\":120,\"grand_total\":120,\"status\":120,\"currency\":120,\"supplier_name\":120,\"base_grand_total\":120,\"outstanding_amount\":120,\"due_date\":120,\"is_return\":120,\"release_date\":120,\"on_hold\":120,\"represents_company\":120,\"is_internal_supplier\":120,\"party_account_currency\":120},\"group_by\":null}",
+  "letter_head": null,
+  "modified": "2025-11-12 19:35:06.904939",
+  "module": "Accounts",
+  "name": "\u4f9b\u5e94\u5546\u53d1\u7968",
+  "prepared_report": 0,
+  "query": null,
+  "ref_doctype": "Purchase Invoice",
+  "reference_report": null,
+  "report_name": "\u4f9b\u5e94\u5546\u53d1\u7968",
+  "report_script": null,
+  "report_type": "Report Builder",
+  "roles": [
+   {
+    "parent": "\u4f9b\u5e94\u5546\u53d1\u7968",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Accounts User"
+   },
+   {
+    "parent": "\u4f9b\u5e94\u5546\u53d1\u7968",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Purchase User"
+   },
+   {
+    "parent": "\u4f9b\u5e94\u5546\u53d1\u7968",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Accounts Manager"
+   },
+   {
+    "parent": "\u4f9b\u5e94\u5546\u53d1\u7968",
+    "parentfield": "roles",
+    "parenttype": "Report",
+    "role": "Auditor"
+   }
+  ]
+ }
+]

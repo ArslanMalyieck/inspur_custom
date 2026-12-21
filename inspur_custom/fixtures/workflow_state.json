@@ -1,0 +1,83 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-19 10:47:23.741408",
+  "name": "Draft",
+  "style": "Primary",
+  "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-16 12:52:43.440254",
+  "name": "Approved By Account Manager",
+  "style": "",
+  "workflow_state_name": "Approved By Account Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-16 12:52:58.180080",
+  "name": "Rejected By Account Manager",
+  "style": "",
+  "workflow_state_name": "Rejected By Account Manager"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-16 13:04:04.324108",
+  "name": "Reviewed By CEO",
+  "style": "",
+  "workflow_state_name": "Reviewed By CEO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-19 10:29:06.615009",
+  "name": "Approved By CEO",
+  "style": "Success",
+  "workflow_state_name": "Approved By CEO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-19 10:45:57.995640",
+  "name": "Reject By CEO",
+  "style": "Danger",
+  "workflow_state_name": "Reject By CEO"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-19 10:48:46.069565",
+  "name": "Approved by Accountant",
+  "style": "Primary",
+  "workflow_state_name": "Approved by Accountant"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-19 10:48:17.355279",
+  "name": "Reviewed By Accountant",
+  "style": "Info",
+  "workflow_state_name": "Reviewed By Accountant"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2024-09-19 10:34:46.088037",
+  "name": "Rejected By Accountant",
+  "style": "Danger",
+  "workflow_state_name": "Rejected By Accountant"
+ }
+]

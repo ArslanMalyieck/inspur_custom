@@ -1,0 +1,35 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Sales Invoice",
+  "enabled": 1,
+  "modified": "2026-01-13 11:54:43.495380",
+  "module": "Accounts",
+  "name": "Custom Zatca Status",
+  "script": "frappe.listview_settings['Sales Invoice'] = {\r\n    refresh: function(listview) {\r\n        frappe.call({\r\n            method: \"frappe.client.get_list\",\r\n            args: {\r\n                doctype: \"Sales Invoice Additional Fields\",\r\n                fields: [\"sales_invoice\", \"integration_status\"],\r\n                limit_page_length: 100000\r\n            },\r\n            callback: function(response) {\r\n                let status_data = {};\r\n\r\n                // Store the integration_status for each sales_invoice\r\n                response.message.forEach(function(record) {\r\n                    status_data[record.sales_invoice] = record.integration_status;\r\n                });\r\n\r\n                // Check if the Integration Status column exists, if not, add it\r\n                if (listview.$result.find('.list-row-head .list-row-col:contains(\"Zatca Status\")').length === 0) {\r\n                    listview.$result.find('.list-row-head .list-row-col:last').each(function() {\r\n                        $('<div class=\"list-row-col ellipsis hidden-xs\"><span>Zatca Status</span></div>').insertAfter($(this));\r\n                    });\r\n                }\r\n\r\n                // Iterate through each row in the Sales Invoice list\r\n                listview.$result.find('.list-row-container .list-row').each(function() {\r\n                    let $row = $(this);\r\n\r\n                    let invoice_id = $row.find('.list-row-col:last').text().trim();\r\n\r\n                    let integration_status = status_data[invoice_id] || 'N/A';\r\n\r\n                    // Define badge classes based on the integration status\r\n                    let badge_class = 'gray'; // Default class for unknown status\r\n                    let badge_text = integration_status; // Default text\r\n                    \r\n\r\n                    // Assign specific badge classes for each status value\r\n                    switch (integration_status) {\r\n                        case 'Accepted':\r\n                            badge_class = 'green'; \r\n                            break;\r\n                        case 'Ready For Batch':\r\n                            badge_class = 'gray';\r\n                            break;\r\n                        case 'Resend':\r\n                            badge_class = 'yellow';\r\n                            break;\r\n                        case 'Corrected':\r\n                            badge_class = 'gray';\r\n                            break;\r\n                        case 'Accepted with warnings':\r\n                            badge_class = 'blue';\r\n                            break;\r\n                        case 'Rejected':\r\n                            badge_class = 'red';\r\n                            break;\r\n                        case 'Clearance switched off':\r\n                            badge_class = 'orange';\r\n                            break;\r\n                        default:\r\n                            badge_class = 'gray';\r\n                            break;\r\n                    }\r\n\r\n                    // Check if the Integration Status column exists, if not add it\r\n                    if ($row.find('.list-row-col:contains(\"Zatca Status\")').length === 0) {\r\n                        let $status_col = $(`<div class=\"list-row-col hidden-xs ellipsis\">\r\n\t\t\t\t\t        <span class=\"indicator-pill ${badge_class} filterable ellipsis\"  title=\"Zatca Status: ${integration_status}\">\r\n\t\t\t\t                <span class=\"ellipsis\"> ${integration_status}</span>\r\n\t\t\t                </span>\r\n\t\t\t\t        </div>`);\r\n                        \r\n                        $status_col.insertAfter($row.find('.list-row-col:last'));\r\n                    }\r\n                });\r\n            }\r\n        });\r\n    }\r\n};",
+  "view": "List"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Customer",
+  "enabled": 1,
+  "modified": "2026-09-28 15:07:58.835364",
+  "module": "Core",
+  "name": "Customer",
+  "script": "frappe.ui.form.on(\"Customer\", {\r\n    refresh: function(frm) {\r\n        set_vat_registration_mandatory(frm);\r\n    },\r\n\r\n    tax_id: function(frm) {\r\n        set_vat_registration_mandatory(frm);\r\n    }\r\n});\r\n\r\nfunction set_vat_registration_mandatory(frm) {\r\n    // Only apply when KSA Compliance is installed\r\n    if (!frappe.boot.saturn) {\r\n        // Leave this section if your KSA Compliance app does not expose\r\n        // a boot flag. See note below.\r\n    }\r\n\r\n    const has_tax_id = !!(frm.doc.tax_id || \"\").trim();\r\n\r\n    frm.set_df_property(\r\n        \"custom_vat_registration_number\",\r\n        \"reqd\",\r\n        has_tax_id ? 1 : 0\r\n    );\r\n}",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Client Script",
+  "dt": "Sales Invoice",
+  "enabled": 1,
+  "modified": "2026-09-28 15:09:19.132054",
+  "module": "Accounts",
+  "name": "Sales Invoice",
+  "script": "frappe.ui.form.on(\"Sales Invoice\", {\r\n    customer: function(frm) {\r\n        validate_customer_vat_registration(frm);\r\n    },\r\n\r\n    before_save: async function(frm) {\r\n        await validate_customer_vat_registration(frm);\r\n    }\r\n});\r\n\r\n\r\nasync function validate_customer_vat_registration(frm) {\r\n    if (!frm.doc.customer) {\r\n        return;\r\n    }\r\n\r\n    // Get Customer tax information\r\n    const customer = await frappe.db.get_value(\r\n        \"Customer\",\r\n        frm.doc.customer,\r\n        [\r\n            \"tax_id\",\r\n            \"custom_vat_registration_number\"\r\n        ]\r\n    );\r\n\r\n    if (!customer || !customer.message) {\r\n        return;\r\n    }\r\n\r\n    const tax_id = (customer.message.tax_id || \"\").trim();\r\n    const vat_registration = (\r\n        customer.message.custom_vat_registration_number || \"\"\r\n    ).trim();\r\n\r\n    // Customer has Tax ID but no VAT Registration Number\r\n    if (tax_id && !vat_registration) {\r\n        frappe.throw({\r\n            title: __(\"VAT Registration Required\"),\r\n            message: __(\r\n                \"Customer <b>{0}</b> has a Tax ID ({1}), but the VAT Registration Number is not set.<br><br>Please update the customer's <b>VAT Registration Number</b> before saving this invoice.\",\r\n                [\r\n                    frm.doc.customer,\r\n                    tax_id\r\n                ]\r\n            )\r\n        });\r\n    }\r\n}",
+  "view": "Form"
+ }
+]
